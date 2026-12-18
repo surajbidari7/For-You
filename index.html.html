@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A little note for you</title>
+<meta name="claude:search" content="A small interactive love note that opens like an envelope, says sorry, and asks to be forgiven. A playful 'no' button runs away from the cursor, and saying yes reveals romantic wishes with floating hearts. Like an apology card or digital love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe1e6,#2a0d17);--bg2:light-dark(#ffc2cd,#470f22);--ink:light-dark(#4a0f20,#ffe6ec);--rose:#e0335a;--card:light-dark(#fff8f9,#3a1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 30%,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;text-align:center}
+h1,h2{font-family:"Dancing Script",cursive;font-weight:700;line-height:1.05;margin:0 0 .3em;color:var(--rose)}
+button{font:700 17px Nunito,sans-serif;border:0;border-radius:999px;padding:14px 30px;min-height:48px;cursor:pointer;transition:transform .2s}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.scene{position:relative;z-index:2;width:min(92vw,520px);padding:16px}
+.hide{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
+.step{animation:pop .7s ease both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.h{position:absolute;bottom:-40px;color:var(--rose);opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+</style>
+<div id="hearts" aria-hidden="true"></div>
+
+<main class="scene">
+
+<style>
+.env{width:min(80vw,340px);aspect-ratio:3/2;margin:0 auto 24px;position:relative;cursor:pointer;background:none;padding:0;border-radius:10px;filter:drop-shadow(0 18px 30px rgba(120,10,40,.35))}
+.env:hover{transform:scale(1.04) rotate(-1deg)}
+.env svg{width:100%;height:100%;display:block}
+.tap{font-weight:600;opacity:.8}
+@keyframes beat{50%{transform:scale(1.12)}}
+.seal{transform-origin:170px 118px;animation:beat 1.4s ease-in-out infinite}
+</style>
+<section id="s1" class="step">
+  <h1 style="font-size:clamp(38px,9vw,52px)">Hey you…</h1>
+  <p class="tap">I have something to tell you. Tap the envelope.</p>
+  <button class="env" id="open" aria-label="Open the envelope">
+    <svg viewBox="0 0 340 226">
+      <rect x="4" y="4" width="332" height="218" rx="12" fill="#fff4f6" stroke="#e0335a" stroke-width="4"/>
+      <path d="M8 10 L170 130 L332 10" fill="#ffd6de" stroke="#e0335a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M8 218 L130 104 M332 218 L210 104" stroke="#f3a3b4" stroke-width="3"/>
+      <g class="seal"><path d="M170 146 C140 120 128 100 146 88 C158 80 168 88 170 96 C172 88 182 80 194 88 C212 100 200 120 170 146Z" fill="#e0335a"/></g>
+    </svg>
+  </button>
+</section>
+
+<style>
+.card{background:var(--card);border-radius:24px;padding:32px 26px;box-shadow:0 20px 50px rgba(120,10,40,.25)}
+.card p{margin:.4em 0 1em}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px;position:relative;min-height:60px}
+.yes{background:var(--rose);color:#fff;box-shadow:0 8px 20px rgba(224,51,90,.4)}
+.yes:hover{transform:scale(1.08)}
+.no{background:transparent;color:var(--ink);border:2px solid currentColor}
+.no.run{position:fixed;z-index:5}
+.nudge{font-size:14px;opacity:.75;min-height:1.4em;margin:10px 0 0}
+</style>
+<section id="s2" class="step hide">
+  <div class="card">
+    <h2 style="font-size:clamp(40px,10vw,52px)">I'm so sorry</h2>
+    <p>I know I hurt you, and that's the last thing I ever want to do. You deserve patience, kindness and all my best, and I fell short.</p>
+    <p>I'm not perfect, but I promise to listen more, to understand you better, and to never take you for granted.</p>
+    <p><b>Will you forgive me?</b></p>
+    <div class="row">
+      <button class="yes" id="yes">Yes ❤</button>
+      <button class="no" id="no">No</button>
+    </div>
+    <p class="nudge" id="nudge"></p>
+  </div>
+</section>
+
+<style>
+.wish{display:grid;gap:12px;margin:18px 0 6px;text-align:left}
+.wish div{background:var(--card);border-radius:16px;padding:14px 18px;box-shadow:0 8px 22px rgba(120,10,40,.15);animation:pop .6s ease both}
+.wish b{color:var(--rose)}
+.sign{font-family:"Dancing Script",cursive;font-size:28px;color:var(--rose);margin-top:14px}
+</style>
+<section id="s3" class="step hide">
+  <h1 style="font-size:clamp(40px,10vw,52px)">Thank you, my love</h1>
+  <p>You make my world brighter. Here's what I wish for you:</p>
+  <div class="wish" id="wish"></div>
+  <p class="sign">Forever yours ❤</p>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const show=(a,b)=>{$(a).classList.add('hide');$(b).classList.remove('hide')};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const heart=(big)=>{
+  const s=document.createElement('span');s.className='h';s.textContent='❤';
+  s.style.left=Math.random()*100+'vw';
+  s.style.fontSize=(big?18+Math.random()*30:12+Math.random()*16)+'px';
+  s.style.animationDuration=(big?4:7)+Math.random()*5+'s';
+  $('hearts').appendChild(s);setTimeout(()=>s.remove(),13000);
+};
+if(!calm)setInterval(()=>heart(false),700);
+
+$('open').addEventListener('click',()=>show('s1','s2'));
+
+const lines=["Are you sure? 🥺","Please think again…","I'll make it up to you!","Pretty please?","That button seems shy…","Just press yes ❤"];
+let tries=0;
+const no=$('no');
+const flee=e=>{
+  e.preventDefault();
+  const r=no.getBoundingClientRect();
+  no.classList.add('run');
+  const x=Math.random()*(innerWidth-r.width-20)+10, y=Math.random()*(innerHeight-r.height-20)+10;
+  no.style.left=x+'px';no.style.top=y+'px';
+  $('nudge').textContent=lines[tries++%lines.length];
+  const y2=$('yes');y2.style.transform='scale('+Math.min(1+tries*.12,1.8)+')';
+};
+no.addEventListener('mouseenter',flee);
+no.addEventListener('pointerdown',flee);
+no.addEventListener('click',flee);
+
+const wishes=[
+  ["Happiness","that fills every single one of your days, and smiles that come easily."],
+  ["Peace","in your heart, and knowing you are always safe and loved with me."],
+  ["Adventures","big and small, side by side, wherever life takes us."],
+  ["Laughter","the kind that makes your cheeks hurt, as often as possible."],
+  ["Me","by your side, choosing you, today, tomorrow and always."]
+];
+$('yes').addEventListener('click',()=>{
+  no.remove();
+  show('s2','s3');
+  $('wish').innerHTML=wishes.map((w,i)=>`<div style="animation-delay:${.3+i*.35}s"><b>${w[0]}</b> ${w[1]}</div>`).join('');
+  if(!calm)for(let i=0;i<40;i++)setTimeout(()=>heart(true),i*60);
+});
+}
+</script>
+</body>
+</html>
